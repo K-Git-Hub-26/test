@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Market Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <path d="M4 20 L10 12 L16 16 L22 6" stroke="#6C63FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="22" cy="6" r="2.5" fill="#6C63FF"/>
+        </svg>
+        <span>MarketView</span>
+      </div>
+      <div class="header-actions">
+        <span id="last-updated">Updating…</span>
+        <button id="add-market-btn" class="btn-primary">+ Add Market</button>
+        <button id="settings-btn" class="btn-icon" title="Settings">&#9881;</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- TICKER TAPE -->
+  <div class="ticker-wrap">
+    <div class="ticker" id="ticker"></div>
+  </div>
+
+  <!-- MAIN -->
+  <main>
+    <div class="section-title">
+      <h2>Markets</h2>
+      <div class="filter-group">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="index">Indices</button>
+        <button class="filter-btn" data-filter="stock">Stocks</button>
+        <button class="filter-btn" data-filter="crypto">Crypto</button>
+        <button class="filter-btn" data-filter="commodity">Commodities</button>
+        <button class="filter-btn" data-filter="fx">Forex</button>
+      </div>
+    </div>
+
+    <div id="market-grid" class="market-grid">
+      <!-- cards injected by JS -->
+    </div>
+
+    <div id="empty-state" class="empty-state hidden">
+      <p>No markets match this filter.</p>
+    </div>
+  </main>
+
+  <!-- ADD MARKET MODAL -->
+  <div id="add-modal" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Add a Market</h3>
+        <button class="modal-close" id="modal-close">&#10005;</button>
+      </div>
+      <p class="modal-sub">Enter a ticker symbol (e.g. AAPL, BTC-USD, EURUSD=X)</p>
+      <div class="modal-search">
+        <input id="symbol-input" type="text" placeholder="Search symbol…" autocomplete="off" />
+        <button id="symbol-add-btn" class="btn-primary">Add</button>
+      </div>
+      <div id="quick-add" class="quick-add">
+        <p class="quick-title">Quick add:</p>
+        <div class="quick-chips" id="quick-chips"></div>
+      </div>
+      <div id="modal-error" class="modal-error hidden"></div>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div id="settings-modal" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Settings</h3>
+        <button class="modal-close" id="settings-close">&#10005;</button>
+      </div>
+      <div class="settings-group">
+        <label>Refresh interval</label>
+        <select id="refresh-select">
+          <option value="15000">15 seconds</option>
+          <option value="30000" selected>30 seconds</option>
+          <option value="60000">1 minute</option>
+          <option value="300000">5 minutes</option>
+        </select>
+      </div>
+      <div class="settings-group">
+        <label>Currency display</label>
+        <select id="currency-select">
+          <option value="USD">USD ($)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="GBP">GBP (£)</option>
+        </select>
+      </div>
+      <div class="settings-group">
+        <label>Theme</label>
+        <select id="theme-select">
+          <option value="dark" selected>Dark</option>
+          <option value="light">Light</option>
+        </select>
+      </div>
+      <div class="settings-group">
+        <label>Managed Markets</label>
+        <div id="managed-list" class="managed-list"></div>
+      </div>
+      <button id="reset-btn" class="btn-danger">Reset to defaults</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
